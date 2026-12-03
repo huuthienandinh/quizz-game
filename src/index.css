@@ -1,0 +1,159 @@
+/* ==========================================================================
+   1. DESIGN TOKENS — LIGHT MODE (Giấy đề kem ấm trên nền bảng phấn)
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* Nền bảng phấn & các lớp bề mặt giấy */
+  --bg-board: #1b171f;
+  --board-scrim: rgba(20, 17, 24, 0.32);
+  --paper: #fbf6e9;
+  --paper-raised: #fffdf7;
+  --paper-inset: #f2ebd8;
+
+  /* Mực chữ & đường kẻ (đảm bảo tương phản chữ >= 4.5:1, viền UI >= 3:1) */
+  --ink: #1e241d;
+  --ink-muted: #4b5447;
+  --rule: #dcd2ba;
+  --rule-strong: #867b63;
+
+  /* Màu chủ đạo xanh bảng phấn & xanh ô-liu */
+  --accent: #0e6b3e;
+  --accent-hover: #0a5430;
+  --accent-ink: #fbf6e9;
+  --accent-soft: #e3efd0;
+  --accent-border: #2c7a4b;
+  --olive: #a9c46c;
+
+  /* Màu ngữ nghĩa khi chấm bài (luôn đi kèm icon & chữ) */
+  --correct-bg: #e1f3e7;
+  --correct-border: #127043;
+  --correct-ink: #0a522f;
+  --correct-fill-ink: #fffdf7;
+
+  --wrong-bg: #fceae6;
+  --wrong-border: #b83a27;
+  --wrong-hover: #962c1c;
+  --wrong-ink: #8a2213;
+  --wrong-fill-ink: #fffdf7;
+
+  --focus-ring: #0e6b3e;
+
+  /* Phông chữ hệ thống (không chặn tải trang, tiêu đề serif kiểu tờ đề thi) */
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Thang khoảng cách chuẩn */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+
+  /* Bo góc lồng nhau (tờ đề > nút/ô chọn > chip > viên thuốc) */
+  --radius-sheet: 14px;
+  --radius-control: 10px;
+  --radius-chip: 6px;
+  --radius-pill: 999px;
+
+  /* Đổ bóng cho tờ đề nổi trên nền bảng */
+  --shadow-sheet: 0 18px 42px rgba(10, 8, 14, 0.42), 0 2px 6px rgba(10, 8, 14, 0.24);
+}
+
+/* ==========================================================================
+   2. DARK MODE OVERRIDE (Tông bảng tối & phấn kem, không đảo màu cơ học)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --board-scrim: rgba(12, 10, 15, 0.58);
+    --paper: #1f2421;
+    --paper-raised: #272d29;
+    --paper-inset: #181c19;
+
+    --ink: #f3eee0;
+    --ink-muted: #b8b3a4;
+    --rule: #374039;
+    --rule-strong: #7c8d80;
+
+    --accent: #78cc96;
+    --accent-hover: #90d8aa;
+    --accent-ink: #102116;
+    --accent-soft: #24392b;
+    --accent-border: #78cc96;
+    --olive: #a9c46c;
+
+    --correct-bg: #1c3627;
+    --correct-border: #66c288;
+    --correct-ink: #c1f5d3;
+    --correct-fill-ink: #0d2115;
+
+    --wrong-bg: #3b211f;
+    --wrong-border: #e67464;
+    --wrong-hover: #ef8b7d;
+    --wrong-ink: #ffd2cb;
+    --wrong-fill-ink: #2b0d09;
+
+    --focus-ring: var(--olive);
+    --shadow-sheet: 0 20px 48px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ==========================================================================
+   3. RESET & THIẾT LẬP CƠ BẢN
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-board);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  accent-color: var(--accent);
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   4. ACCESSIBILITY — VIỀN FOCUS & GIẢM CHUYỂN ĐỘNG
+   ========================================================================== */
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
