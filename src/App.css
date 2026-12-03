@@ -569,24 +569,6 @@
   color: var(--correct-ink);
 }
 
-.difficultyEasy {
-    text-decoration: underline;
-    color: #27AE60;
-    font-weight: 700;
-}
-
-.difficultyMedium {
-    text-decoration: underline;
-    color: #F39C12;
-    font-weight: 700;
-}
-
-.difficultyHard {
-    text-decoration: underline;
-    color: #E74C3C;
-    font-weight: 700;
-}
-
 .option-wrong {
   border-width: 2px;
   border-color: var(--wrong-border);
