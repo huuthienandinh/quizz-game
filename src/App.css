@@ -1,16 +1,15 @@
 /* ==========================================================================
-   1. KHUNG NỀN BẢNG PHẤN & TỜ ĐỀ THI
+   1. KHUNG NỀN MẶT BÀN KRAFT ẤM & TỜ ĐỀ THI
    ========================================================================== */
 
 .page-backdrop {
   min-height: 100vh;
   padding: clamp(0.75rem, 3vw, 2.5rem) clamp(0.75rem, 3vw, 1.5rem);
   background-color: var(--bg-board);
-  background-image: linear-gradient(var(--board-scrim), var(--board-scrim)),
-    url('./assets/background.webp');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background-image: radial-gradient(circle, var(--bg-board-dot) 1px, transparent 1px),
+    radial-gradient(ellipse 90% 65% at 50% 0%, var(--bg-board-highlight), var(--bg-board) 72%);
+  background-size: 24px 24px, 100% 100%;
+  background-position: 0 0, center top;
 }
 
 .sheet {
@@ -21,7 +20,7 @@
   background-color: var(--paper);
   color: var(--ink);
   border-radius: var(--radius-sheet);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--sheet-edge);
   box-shadow: var(--shadow-sheet);
 }
 
@@ -628,10 +627,6 @@
 }
 
 @media (max-width: 600px) {
-  .page-backdrop {
-    background-attachment: scroll;
-  }
-
   .options-grid,
   .skeleton-grid {
     grid-template-columns: 1fr;

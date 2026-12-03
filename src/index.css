@@ -5,9 +5,11 @@
 :root {
   color-scheme: light dark;
 
-  /* Nền bảng phấn & các lớp bề mặt giấy */
-  --bg-board: #1b171f;
-  --board-scrim: rgba(20, 17, 24, 0.32);
+  /* Nền mặt bàn tông kraft ấm & các lớp bề mặt giấy */
+  --bg-board: #ddd0b6;
+  --bg-board-highlight: #efe5d0;
+  --bg-board-dot: rgba(96, 74, 44, 0.15);
+  --sheet-edge: rgba(108, 86, 52, 0.24);
   --paper: #fbf6e9;
   --paper-raised: #fffdf7;
   --paper-inset: #f2ebd8;
@@ -59,8 +61,8 @@
   --radius-chip: 6px;
   --radius-pill: 999px;
 
-  /* Đổ bóng cho tờ đề nổi trên nền bảng */
-  --shadow-sheet: 0 18px 42px rgba(10, 8, 14, 0.42), 0 2px 6px rgba(10, 8, 14, 0.24);
+  /* Đổ bóng nâu ấm nhẹ cho tờ đề nổi rõ trên mặt bàn sáng */
+  --shadow-sheet: 0 18px 40px rgba(72, 54, 28, 0.14), 0 2px 8px rgba(72, 54, 28, 0.08);
 }
 
 /* ==========================================================================
@@ -69,7 +71,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --board-scrim: rgba(12, 10, 15, 0.58);
+    --bg-board: #1a1612;
+    --bg-board-highlight: #26201a;
+    --bg-board-dot: rgba(243, 232, 210, 0.08);
+    --sheet-edge: #374039;
     --paper: #1f2421;
     --paper-raised: #272d29;
     --paper-inset: #181c19;
